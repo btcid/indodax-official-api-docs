@@ -2,6 +2,7 @@
 
 * Streams, endpoints, parameters, payloads, etc. described in the documents in this repository are considered **official** and **supported**.
 * The use of any other streams, endpoints, parameters, or payloads, etc. is **not supported**; **use them at your own risk and with no guarantees.**
+* INDODAX APIs are also integrated with the open-source [CCXT library](https://github.com/ccxt/ccxt). For Trade API 2.0, ensure that you use dedicated Trade API 2.0 credentials.
 
 
 Name | Description | Example | Version

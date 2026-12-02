@@ -1,9 +1,9 @@
-# TAPI v2: Public Endpoints
+# INDODAX Trade API 2.0 (Public Endpoints)
 
 **Table of Contents**
 
-- [INDODAX Trade API 2.0](#indodax-trade-api-20)
 - [General API Information](#general-api-information)
+  * [CCXT Library Support](#ccxt-library-support)
 - [Rate Limit](#rate-limit)
 - [Public API Endpoints](#public-api-endpoints)
   * [Order Book](#order-book)
@@ -14,8 +14,6 @@
 
 ---
 
-## **INDODAX Trade API 2.0**
-
 ## General API Information
 
 INDODAX provides public API endpoints that allow users and developers to access market data without requiring an API key or authentication. Data can be retrieved using simple HTTP `GET` requests or by accessing the endpoint URLs directly through a web browser.
@@ -23,6 +21,10 @@ INDODAX provides public API endpoints that allow users and developers to access 
 - The base endpoint is [**https://api.indodax.com/**](https://api.indodax.com/)
 - All endpoints return **JSON objects or arrays**
 - All **timestamps** and **time-related fields** are in **milliseconds (ms)**
+
+### CCXT Library Support
+
+Public market data endpoints from INDODAX Trade API 2.0 can also be queried via the open-source [CCXT library](https://github.com/ccxt/ccxt) without requiring an API key.
 
 ## Rate Limit
 

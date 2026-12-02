@@ -1,9 +1,9 @@
-# TAPI v2: Private Endpoints
+# INDODAX Trade API 2.0 (Private Endpoints)
 
 **Table of Contents**
 
-- [INDODAX Trade API 2.0](#indodax-trade-api-20)
 - [General API Information](#general-api-information)
+  - [CCXT Library Support](#ccxt-library-support)
 - [Error Codes](#error-codes)
 - [General Information on Endpoints](#general-information-on-endpoints)
   - [Generate API Key](#generate-api-key)
@@ -29,11 +29,9 @@
 
 ---
 
-## **INDODAX Trade API 2.0**
-
 ## General API Information
 
-- The base endpoint is [**https://api.indodax.com/**](http://api.indodax.com)
+- The base endpoint is [**https://api.indodax.com/**](https://api.indodax.com/)
 - All endpoints return **JSON objects or arrays**
 - Data results are sorted in **descending order** → `newest first`, `oldest last`
 - All **timestamps** and **time-related fields** are in **milliseconds (ms)**
@@ -47,6 +45,15 @@
 | `Content-Type` | string | no | - For endpoints with method `POST` must sent `Content-Type` with `application/x-www-form-urlencoded`<br>- For the other method like `GET`, `DELETE` doesn’t require to sent `Content-Type` |
 | `X-APIKEY` | string | yes | User’s [API key](#generate-api-key) |
 | `Sign` | string | no | SIGNED endpoint (must be **HMAC-SHA256** encrypted using secret key on query string)  e.g., `?param=value&param1=value1` |
+
+### CCXT Library Support
+
+INDODAX Trade API 2.0 is supported by the [CCXT library](https://github.com/ccxt/ccxt) (`ccxt.indodax`). Developers using CCXT can programmatically access both public market data and private trading endpoints.
+
+> ℹ️ **Important Notice for CCXT Users:**
+> - **Dedicated API Key:** Trade API 2.0 requires dedicated **Trade API 2.0 credentials** (`X-APIKEY` and secret key). Legacy TAPI v1 credentials generated prior to Trade API 2.0 cannot be used with Trade API 2.0 endpoints.
+> - **Base URL Configuration:** Ensure your CCXT configuration points to the Trade API 2.0 base URL (`https://api.indodax.com/`).
+> - **Security & IP Whitelisting:** For withdrawal permissions, IP whitelisting is mandatory. Ensure your server's IP address is registered when creating the API key at [**https://indodax.com/trade_api**](https://indodax.com/trade_api).
 
 ## Error Codes
 
