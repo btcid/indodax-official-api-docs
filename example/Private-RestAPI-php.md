@@ -375,7 +375,9 @@ Sample code below :
         'withdraw_address' => 'D9iCdBLBosJzGSvpQGMSobwtdgB2rS1zam',
         'withdraw_amount' => '10',
         'withdraw_memo' => 'memo',
-        'request_id' => 'trx002'
+        'request_id' => 'trx002',
+        'beneficiary_name' => 'john_doe',
+        'beneficiary_address' => 'valid_address_format'
     ];
 	$post_data = http_build_query($data, '', '&');
     $sign = hash_hmac('sha512', $post_data, $secretKey);

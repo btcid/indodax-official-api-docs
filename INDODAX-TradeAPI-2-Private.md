@@ -1238,6 +1238,8 @@ Crypto withdrawals through TAPIv2 are protected by additional security controls.
 | `withdrawOrderId` | yes | Client-defined unique withdrawal identifier | string | Alphanumeric (max. 255 characters) |  |
 | `withdrawMethod` | no | Withdrawal destination type | string | `address`, `username` | `address` |
 | `withdrawUsername` | no | Recipient username | string | Must contain only letters, numbers, underscores (_), and hyphens (-), with a minimum length of 4 characters. |  |
+| `beneficiaryName` | no | The name of the beneficiary (Travel Rule). Maximum 255 characters. | string | e.g., `John Doe` |  |
+| `beneficiaryAddress` | no | The physical address of the beneficiary (Travel Rule). | string | e.g., `Jl. Jend. Sudirman No. 1, Jakarta` |  |
 
 #### Withdrawal Whitelist Method
 
@@ -1265,6 +1267,8 @@ Withdrawals can be restricted to approved destinations using one of the availabl
   | `withdraw_username` | Withdrawal username specified in the request |
   | `requester_ip` | IP address from which the request was submitted |
   | `request_date` | Date and time when the request was submitted |
+  | `beneficiary_name` | Beneficiary name specified in the original request |
+  | `beneficiary_address` | Beneficiary address specified in the original request |
 
 - **Whitelist via Address Management**
   - Withdrawals are restricted to registered and whitelisted wallet addresses and/or INDODAX usernames configured in the Address Management list.
@@ -1280,6 +1284,7 @@ For the **IDR & Crypto Withdrawal** permission, users must select only one of th
 > - Exchanges use memo for accepting deposits for certain assets. For example: Destination Tag (for Ripple), Message (for NXT), Memo (for BitShares).
 > - The parameter `withdrawUsername` is mandatory when `withdrawMethod=username`.
 > - Internal withdrawals to an INDODAX username have no withdrawal fee (`fee=0`).
+> - `beneficiaryName` and `beneficiaryAddress` are used for regulatory compliance (Travel Rule). When provided, `beneficiaryName` must not exceed 255 characters.
 
 #### Sample Response Body
 
