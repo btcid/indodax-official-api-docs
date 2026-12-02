@@ -58,8 +58,26 @@ Specifies the behaviour to apply when an order would match with another order fr
 
 Defines the processing status of a deposit or withdrawal.
 
+#### Query Filter Groups (`withdrawStatus` & `depositStatus`)
+
+When querying deposit or withdrawal history, you can filter results using the following status groups:
+
+| **Filter Group** | **Meaning** | **Matched Status Values** |
+| --- | --- | --- |
+| `success` | The deposit or withdrawal transaction completed successfully. | `success` |
+| `pending` | The transaction process is still ongoing or awaiting confirmation. | `approved`, `wait`, `pending`, `in_progress` |
+| `failed` | The transaction failed or was cancelled. | `failed`, `cancelled` |
+
+#### Granular Status Values Returned in API Response
+
+The API response returns the following detailed status values in the `withdrawStatus` and `depositStatus` fields:
+
 | **Status** | **Description** |
 | --- | --- |
-| `pending` | The deposit or withdrawal is still being processed. |
+| `success` | The deposit or withdrawal transaction was successfully completed and confirmed. |
+| `approved` | The withdrawal request has been approved and is awaiting blockchain broadcast or dispatch. |
+| `wait` | The transaction is queued and waiting for processing. |
+| `pending` | The transaction is currently being processed or awaiting blockchain network confirmations. |
+| `in_progress` | The transaction is actively in progress on-chain or undergoing processing. |
 | `failed` | The deposit or withdrawal could not be completed. |
-| `success` | The deposit or withdrawal was successfully completed. |
+| `cancelled` | The transaction was cancelled by the user or system. |
