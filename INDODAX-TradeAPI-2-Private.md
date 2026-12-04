@@ -1224,7 +1224,7 @@ This REST endpoint serves to submit a cryptocurrency withdrawal request from the
 
 Upon successful submission, the API returns the withdrawal details, including the withdrawal amount, applicable fee, destination address, and the assigned withdrawal identifier.
 
-Crypto withdrawals through TAPIv2 are protected by additional security controls. The API key used for withdrawal must have the IDR & Crypto Withdrawal permission enabled and must fulfil the required IP and withdrawal whitelist security configuration.
+Crypto withdrawals through TAPIv2 are protected by additional security controls. The API key used for withdrawal must have the **IDR & Crypto Withdrawal** permission enabled and must fulfil the required IP and withdrawal whitelist security configuration.
 
 #### Parameters
 
@@ -1271,7 +1271,7 @@ Withdrawals can be restricted to approved destinations using one of the availabl
   | `beneficiary_address` | Beneficiary address specified in the original request |
 
 - **Whitelist via Address Management**
-  - Withdrawals are restricted to registered and whitelisted wallet addresses and/or INDODAX usernames configured in the Address Management list.
+  - Withdrawals are restricted to registered and whitelisted wallet addresses and/or INDODAX usernames configured in the **Address Management** list.
 - **Manual Whitelist**
   - Withdrawals are restricted to wallet addresses and/or INDODAX usernames entered directly in the API key configuration.
 
@@ -1279,7 +1279,7 @@ For the **IDR & Crypto Withdrawal** permission, users must select only one of th
 
 > ℹ️ **Notes**
 >
-> - Crypto withdrawals require additional security with Withdrawal Whitelist Method (see [Permission Scope](#permission-scope)).
+> - Crypto withdrawals require additional security with Withdrawal Whitelist Method (see [TAPI V2:Private Endpoints | Permission Scope](#permission-scope)).
 > - Please note that after users regenerate API keys, coin withdrawals via API will only be available after 24 hours. During that period, users can still make coin withdrawals via website and mobile app.
 > - Exchanges use memo for accepting deposits for certain assets. For example: Destination Tag (for Ripple), Message (for NXT), Memo (for BitShares).
 > - The parameter `withdrawUsername` is mandatory when `withdrawMethod=username`.
