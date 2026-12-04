@@ -74,10 +74,10 @@ The API response returns the following detailed status values in the `withdrawSt
 
 | **Status** | **Description** |
 | --- | --- |
-| `success` | The deposit or withdrawal transaction was successfully completed and confirmed. |
+| `success` | The deposit or withdrawal was successfully completed, consists of success. |
 | `approved` | The withdrawal request has been approved and is awaiting blockchain broadcast or dispatch. |
 | `wait` | The transaction is queued and waiting for processing. |
-| `pending` | The transaction is currently being processed or awaiting blockchain network confirmations. |
+| `pending` | The deposit or withdrawal is still being processed, consists of approved, wait, pending, in_progress. |
 | `in_progress` | The transaction is actively in progress on-chain or undergoing processing. |
-| `failed` | The deposit or withdrawal could not be completed. |
+| `failed` | The deposit or withdrawal could not be completed, consists of failed and cancelled. |
 | `cancelled` | The transaction was cancelled by the user or system. |
