@@ -60,6 +60,6 @@ Defines the processing status of a deposit or withdrawal.
 
 | **Status** | **Description** |
 | --- | --- |
-| `pending` | The deposit or withdrawal is still being processed. |
-| `failed` | The deposit or withdrawal could not be completed. |
-| `success` | The deposit or withdrawal was successfully completed. |
+| `pending` | The transaction process is still ongoing or awaiting confirmation. `approved`, `wait`, `pending`, `in_progress`. |
+| `failed` | The deposit or withdrawal could not be completed, consists of `failed` and `cancelled` |
+| `success` | The deposit or withdrawal was successfully completed, consists of `success` |
