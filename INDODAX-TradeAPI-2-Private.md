@@ -964,16 +964,16 @@ This REST endpoint serves to retrieve the cryptocurrency withdrawal history for 
 ```json
 [
   {
-    "id": "3602369",
-    "amount": "0.00150000",
+    "id": "188575",
+    "amount": "0.50000000",
     "transactionFee": "0.004",
     "coin": "BTC",
     "address": "1FZdVHtiBqMrWdjPyRPULCUceZPJ2WLCsB",
     "txId": "60fd9007ebfddc753455f95fafa808c4302c836e4d1eebc5a132c36c1d8ac354",
     "network": "",
-    "status": "success",
-    "applyTime": 1661493146000,
-    "completeTime": 1661493146000
+    "withdrawStatus": "success",
+    "applyTime": "2026-11-20 09:30:36",
+    "completeTime": "2026-11-20 09:30:36"
   }
 ]
 ```
@@ -989,9 +989,9 @@ This REST endpoint serves to retrieve the cryptocurrency withdrawal history for 
 | address | Destination wallet address. |
 | txId | Blockchain transaction hash. |
 | network | Blockchain network used for the withdrawal. |
-| status | Current withdrawal status. |
-| applyTime | Withdrawal request timestamp (Unix time in milliseconds). |
-| completeTime | Withdrawal completion timestamp (Unix time in milliseconds). |
+| withdrawStatus | Current withdrawal status (see [Enums](tapi-v2/enums.md#deposit-and-withdraw-coin-status) for support values) |
+| applyTime | Withdrawal request timestamp in UTC (`YYYY-MM-DD HH:mm:ss`) format (UTC+7/WIB). |
+| completeTime | Withdrawal completion timestamp in UTC (`YYYY-MM-DD HH:mm:ss`) format (UTC+7/WIB). Note: Can be an empty string ("") when the transaction is not completed yet. |
 
 ##### Negative Case
 
@@ -1039,7 +1039,7 @@ This REST endpoint serves to retrieve the cryptocurrency deposit history for the
 | `startTime` | no | Start of the query time range  (Unix timestamp in milliseconds) | int64 | Timestamp (ms) e.g., `1723442692520` | Last 90 days |
 | `endTime` | no | End of the query time range  (Unix timestamp in milliseconds) | int64 | Timestamp (ms) e.g., `1723442692520` | Current time (now) |
 | `limit` | no | Maximum number of records returned | int | min. `10`, max. `1000` | `1000` |
-| `depositStatus` | no | Deposit status filter (see [Enums](tapi-v2/enums.md#deposit-and-withdraw-coin-status) for support values) | string | e.g., `success`, `pending`, `failed` |  |
+| `depositStatus` | no | Deposit status filter (see [Enums](tapi-v2/enums.md#deposit-and-withdraw-coin-status) for supported values) | string | e.g., `success`, `pending`, `failed` |  |
 
 > ℹ️ **Notes**
 >
@@ -1067,9 +1067,9 @@ This REST endpoint serves to retrieve the cryptocurrency deposit history for the
     "address": "bnb136ns6lfw4zs5hg4n85vdthaad7hq5m4gtkgf23",
     "addressTag": "",
     "network": "",
-    "status": "success",
-    "insertTime": 1661493146000,
-    "completeTime": 1661493146000
+    "depositStatus": "success",
+    "insertTime": "2026-10-26 08:53:32",
+    "completeTime": "2026-10-26 08:53:32"
   }
 ]
 ```
@@ -1085,9 +1085,9 @@ This REST endpoint serves to retrieve the cryptocurrency deposit history for the
 | address | Deposit wallet address. |
 | addressTag | Destination tag or memo, if applicable. |
 | network | Blockchain network used for the deposit. |
-| status | Current deposit status (see [Enums](tapi-v2/enums.md#deposit-and-withdraw-coin-status) for support values) |
-| insertTime | Deposit detection timestamp (Unix time in milliseconds). |
-| completeTime | Deposit completion timestamp (Unix time in milliseconds). |
+| depositStatus | Current deposit status (see [Enums](tapi-v2/enums.md#deposit-and-withdraw-coin-status) for support values) |
+| insertTime | Deposit detection timestamp in UTC (`YYYY-MM-DD HH:mm:ss`) format (UTC+7/WIB). |
+| completeTime | Deposit completion timestamp in UTC (`YYYY-MM-DD HH:mm:ss`) format (UTC+7/WIB). Note: Can be an empty string ("") when the transaction is not completed yet. |
 
 ##### Negative Case
 
